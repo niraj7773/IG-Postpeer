@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# Clean URL for the connect button/link:
+#   https://yourdomain.com/connect-instagram
+[[redirects]]
+  from = "/connect-instagram"
+  to = "/.netlify/functions/connect-instagram"
+  status = 200

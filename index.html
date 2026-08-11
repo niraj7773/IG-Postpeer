@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Connect your Instagram account</title>
+<style>
+  :root {
+    --ink: #101014;
+    --paper: #F6F4EF;
+    --coral: #FF5A3C;
+    --coral-dim: #C7431F;
+    --line: rgba(16,16,20,0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.6);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    background: var(--coral);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral-dim);
+    font-weight: 700;
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+
+  p.lede {
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(16,16,20,0.65);
+    margin: 0 0 32px;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0 0 36px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13.5px;
+    color: rgba(16,16,20,0.72);
+    line-height: 1.4;
+  }
+
+  .steps li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    margin-top: 6px;
+  }
+
+  .connect-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .connect-btn:hover {
+    background: var(--coral-dim);
+    transform: translateY(-1px);
+  }
+
+  .connect-btn:active {
+    transform: translateY(0);
+  }
+
+  .connect-btn.loading {
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .connect-btn svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .fine-print {
+    margin: 18px 0 0;
+    font-size: 12px;
+    color: rgba(16,16,20,0.45);
+    text-align: center;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Account connection</p>
+    <h1>Link your Instagram account</h1>
+    <p class="lede">
+      Authorize once and your Instagram Business account is connected —
+      ready for posting and scheduling. Takes about a minute.
+    </p>
+
+    <ul class="steps">
+      <li>You'll be sent to Instagram to sign in and approve access.</li>
+      <li>Requires an Instagram Business or Creator account.</li>
+      <li>You'll land back here once it's connected.</li>
+    </ul>
+
+    <a href="/connect-instagram" id="connectBtn" class="connect-btn">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="17" cy="7" r="1.1" fill="currentColor"/>
+      </svg>
+      <span id="connectLabel">Connect Instagram account</span>
+    </a>
+
+    <p class="fine-print">Handled securely — your login is never seen or stored by us.</p>
+  </main>
+
+  <script>
+    // Cosmetic loading state before the browser navigates to
+    // /connect-instagram (which 302-redirects on to Instagram).
+    const btn = document.getElementById('connectBtn');
+    const label = document.getElementById('connectLabel');
+
+    btn.addEventListener('click', () => {
+      btn.classList.add('loading');
+      label.textContent = 'Redirecting…';
+    });
+  </script>
+</body>
+</html>
