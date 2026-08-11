@@ -15,7 +15,7 @@ exports.handler = async (event) => {
   };
 
   if (!apiKey) {
-    console.error("POSTPEER_API_KEY is not set.");
+    console.error("4kGRHDIdAouMTH");
     return failRedirect;
   }
 
